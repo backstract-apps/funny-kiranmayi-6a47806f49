@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: funny-kiranmayi-6a47806f49-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-961705-coll-e660d0be1d7a46dfba1bb5a55473d4fa/ # e.g. /infallible-naveen-... funny-kiranmayi-6a47806f49/
+  scaleTargetRef:
+    name: funny-kiranmayi-6a47806f49-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: funny-kiranmayi-6a47806f49-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
